@@ -1,8 +1,8 @@
 import re
 
 # ---------------------------------------------------------------------------
-# Human‑friendly explanations for common JSON parsing errors.
-# These map fragments of pyjson5 error messages to clearer descriptions.
+# Human-friendly explanations for common JSON parsing errors.
+# These map fragments of json5 error messages to clearer descriptions.
 # ---------------------------------------------------------------------------
 ERROR_EXPLANATIONS = {
     "identifierstart": "Invalid start of identifier: object keys must begin with a quote `\"`.",
@@ -25,12 +25,12 @@ ERROR_EXPLANATIONS = {
 
 def _friendly_message(msg: str) -> str:
     """
-    Convert a raw pyjson5 error message into a more readable explanation.
+    Convert a raw json5 error message into a more readable explanation.
 
     Parameters
     ----------
     msg : str
-        The raw error message from pyjson5.
+        The raw error message from json5.
 
     Returns
     -------
@@ -64,7 +64,7 @@ def pretty_json_error(input_string: str, error: Exception):
     input_string : str
         The original JSON text the user attempted to parse.
     error : Exception
-        The exception raised by pyjson5.
+        The exception raised by json5.
 
     Returns
     -------
@@ -75,7 +75,7 @@ def pretty_json_error(input_string: str, error: Exception):
 
     # -----------------------------------------------------------------------
     # Extract character position from the exception.
-    # pyjson5 sometimes exposes `.pos`, but not always, so we fall back to
+    # json5 sometimes exposes `.pos`, but not always, so we fall back to
     # regex extraction from the message.
     # -----------------------------------------------------------------------
     pos = getattr(error, "pos", None)

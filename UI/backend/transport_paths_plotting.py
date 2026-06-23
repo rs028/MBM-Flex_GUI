@@ -15,8 +15,6 @@ class InputModel(BaseModel):
     apertures: List[InputAperture]
 
 
-
-
 @router.post("/paths")
 def paths(payload: InputModel):
     """
